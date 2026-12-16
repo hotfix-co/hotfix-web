@@ -7,6 +7,9 @@ export const config = {
   matcher: [
     "/",
     "/(hr|en)/:path*",
-    "/((?!api|_next|_vercel|.*\\..*).*)",
+    // `opengraph-image` is a root metadata route without a file extension, so
+    // it must be excluded by name. Otherwise it is rewritten to a localized
+    // path that doesn't exist, and every page's og:image returns 404.
+    "/((?!api|_next|_vercel|opengraph-image|.*\\..*).*)",
   ],
 };

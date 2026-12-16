@@ -17,7 +17,7 @@ export default function NotFound() {
           <Link href="/en" className="button-primary-pill focus-ring">
             English homepage
           </Link>
-          <Link href="/hr" className="button-secondary-pill focus-ring">
+          <Link href="/" className="button-secondary-pill focus-ring">
             Hrvatska početna
           </Link>
         </div>

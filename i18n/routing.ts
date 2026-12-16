@@ -16,5 +16,9 @@ export const routing = defineRouting({
   // See: https://developers.google.com/search/docs/appearance/site-names
   localePrefix: "as-needed",
   localeDetection: false,
+  // hreflang is already emitted in the page <head> and in the sitemap (see
+  // `getLanguageAlternates` in lib/seo.ts). The middleware's `Link` header
+  // would add a second set with a different Croatian code (`hr` vs `hr-HR`).
+  alternateLinks: false,
   pathnames: LOCALIZED_PATHNAMES,
 });

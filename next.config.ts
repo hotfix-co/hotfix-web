@@ -62,6 +62,17 @@ const nextConfig: NextConfig = {
         destination: "/en/services/gdpr-compliance",
         permanent: true,
       },
+      // The same old slugs without a locale prefix now belong to the HR site.
+      {
+        source: "/services/productivity",
+        destination: "/usluge/engineering-produktivnost",
+        permanent: true,
+      },
+      {
+        source: "/services/gdpr-quality",
+        destination: "/usluge/privatnost-i-kvaliteta",
+        permanent: true,
+      },
       // Croatian slugs on English-prefixed URLs should resolve to the English URL.
       {
         source: "/en/blog/claude-code-subagenti-code-review",
