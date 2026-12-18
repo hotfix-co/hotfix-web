@@ -118,13 +118,23 @@ export default async function LocaleLayout({
           ]}
         />
         {measurementId ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
+          // Count real visitors on the live domain only: local runs, Vercel
+          // previews and automated browsers (Playwright, crawlers that set
+          // navigator.webdriver) never load gtag, so window.gtag stays
+          // undefined and lib/analytics.ts calls become no-ops. Our own
+          // checks and visits opt out with ?analytics=off (remembered in
+          // localStorage; ?analytics=on clears it).
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+              (function () {
+                var host = window.location.hostname;
+                if ((host !== 'www.hotfix-doo.com' && host !== 'hotfix-doo.com') || navigator.webdriver) return;
+                try {
+                  var flag = new URLSearchParams(window.location.search).get('analytics');
+                  if (flag === 'off') localStorage.setItem('hotfix_analytics_optout', '1');
+                  if (flag === 'on') localStorage.removeItem('hotfix_analytics_optout');
+                  if (localStorage.getItem('hotfix_analytics_optout') === '1') return;
+                } catch (e) {}
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 window.gtag = window.gtag || gtag;
@@ -133,9 +143,13 @@ export default async function LocaleLayout({
                   anonymize_ip: true,
                   send_page_view: true
                 });
-              `}
-            </Script>
-          </>
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=${measurementId}';
+                document.head.appendChild(s);
+              })();
+            `}
+          </Script>
         ) : null}
       </head>
       <body className="antialiased">
