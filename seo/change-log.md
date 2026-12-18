@@ -11,6 +11,8 @@ Numbers for the checks live in `seo/data/` (local only; the repository is public
 | 2026-12-18 | /usluge | Title → "AI consulting i usluge softverskog inženjeringa — HOTFIX d.o.o."; description names "custom AI rješenja i integracije za tvrtke". Target queries: "usluge softverskog inženjeringa", "tko radi custom ai rješenja i integracije za tvrtke?" (baselines in `seo/data/`) | `seo/backups/2026-12-18-titles.md` | 2026-12-25 | 2027-01-08 | wait |
 | 2026-12-18 | 7 blog posts (HR + EN) | Contextual links to service pages in the upper 40% of each post; see `seo/internal-links-report.md` | `seo/backups/2026-12-18-titles.md` (moved link), git history | 2026-12-25 | 2027-01-08: GA4 clicks from posts to /usluge/* | wait |
 
+Pending: "Request indexing" in Search Console hit the daily quota on 2026-12-18. Submit on the next day with quota, in this order: /usluge, /blog/modernizacija-softwarea-bez-zastoja, /en/about, /en/contact, /en/blog/openclaw-usage, /en/blog/ai-context-management-lessons, /en/blog/notebooklm-workflow-learning-faster. All of them are in the sitemap, so Google reaches them without the request; it only speeds that up.
+
 Rollback rule: if a page's clicks and position both fall for three weeks against the baseline in `seo/data/`, restore the backup and log it here.
 
 Note: the redesign and these edits went live on the same day, so a change in the site-wide numbers cannot be pinned on one of them. Judge each page by its own target queries.
