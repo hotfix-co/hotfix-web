@@ -1,4 +1,5 @@
 import ContactTrackedLink from "@/components/ContactTrackedLink";
+import ArrowIcon from "@/components/ArrowIcon";
 import { Link } from "@/i18n/navigation";
 import type { ComponentProps, ReactNode } from "react";
 import type { BlogPost, Locale } from "@/lib/blogData";
@@ -76,11 +77,9 @@ export default function BlogArticleLayout({
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
             href={ROUTES.blog}
-            className="focus-ring mb-8 inline-flex items-center rounded text-[14px] text-[var(--ink-mute)] transition-colors hover:text-[var(--primary)]"
+            className="focus-ring mb-8 inline-flex items-center text-[14px] font-medium text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
           >
-            <span className="mr-2" aria-hidden="true">
-              ←
-            </span>
+            <ArrowIcon className="mr-2 rotate-180" />
             {t("backToBlog")}
           </Link>
 
@@ -104,13 +103,13 @@ export default function BlogArticleLayout({
             <span className="text-[var(--ink-secondary)]">
               {post.author.name}
             </span>
-            <span aria-hidden className="h-1 w-1 rounded-full bg-[var(--hairline-input)]" />
+            <span aria-hidden className="text-[var(--rule)]">/</span>
             <span>{authorRole}</span>
-            <span aria-hidden className="h-1 w-1 rounded-full bg-[var(--hairline-input)]" />
+            <span aria-hidden className="text-[var(--rule)]">/</span>
             <time className="tabular" dateTime={post.publishedAt}>
               {formatDate(post.publishedAt, locale)}
             </time>
-            <span aria-hidden className="h-1 w-1 rounded-full bg-[var(--hairline-input)]" />
+            <span aria-hidden className="text-[var(--rule)]">/</span>
             <span className="tabular">{post.readingTime}</span>
           </div>
         </div>
@@ -124,7 +123,7 @@ export default function BlogArticleLayout({
 
           <div className="mt-16 border-t border-[var(--hairline)] pt-8">
             <div className="flex items-start gap-5">
-              <div className="tabular flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--primary)] text-[16px] font-medium text-white">
+              <div className="tabular flex h-14 w-14 flex-shrink-0 items-center justify-center bg-[var(--ink)] text-[16px] font-semibold text-white">
                 JB
               </div>
               <div>
@@ -164,7 +163,7 @@ export default function BlogArticleLayout({
                   <Link
                     key={related.slug}
                     href={relatedHref}
-                    className="group block focus-ring rounded-[var(--radius-lg)]"
+                    className="group block focus-ring"
                   >
                     <article className="card-feature-light flex h-full flex-col">
                       <h3 className="mb-2 text-[16px] font-light leading-[1.3] tracking-[-0.01em] text-[var(--ink)] transition-colors group-hover:text-[var(--primary-deep)]">

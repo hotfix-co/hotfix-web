@@ -62,12 +62,13 @@ export default function LanguagePicker() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="focus-ring flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--hairline)] px-3 text-[13px] font-medium text-[var(--ink-mute-2)] transition-colors hover:border-[var(--primary)] hover:text-[var(--ink)]"
+        className="focus-ring flex min-h-10 items-center gap-1.5 border border-[var(--rule)] px-3 text-[13px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
         aria-expanded={open}
         aria-controls={menuId}
       >
-        <span className="text-[11px] uppercase tracking-wide">{current.label}</span>
+        <span className="text-[12px]">{current.label}</span>
         <svg
+          aria-hidden="true"
           className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
@@ -83,7 +84,7 @@ export default function LanguagePicker() {
       <ul
         id={menuId}
         hidden={!open}
-        className="absolute right-0 top-full z-50 mt-1 min-w-[120px] overflow-hidden rounded-[var(--radius-md)] border border-[var(--hairline)] bg-white shadow-lg"
+        className="absolute right-0 top-full z-50 mt-1 min-w-[148px] border border-[var(--ink)] bg-white"
       >
         {locales.map((l) => (
           <li key={l.code}>
@@ -97,14 +98,14 @@ export default function LanguagePicker() {
               prefetch={false}
               aria-current={l.code === locale ? "true" : undefined}
               onClick={(event) => handleSelect(event, l.code)}
-              className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
+              className={`flex min-h-10 w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors ${
                 l.code === locale
-                  ? "bg-[var(--canvas-soft)] text-[var(--primary)] font-medium"
-                  : "text-[var(--ink-mute-2)] hover:bg-[var(--canvas-soft)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--paper-2)] text-[var(--ink)] font-semibold"
+                  : "text-[var(--ink-2)] hover:bg-[var(--paper-2)] hover:text-[var(--ink)]"
               }`}
             >
-              <span className="text-[11px] uppercase tracking-wide">{l.label}</span>
-              <span className="text-[11px] text-[var(--ink-mute)]">{l.full}</span>
+              <span className="w-5 text-[12px] font-semibold">{l.label}</span>
+              <span className="text-[13px]">{l.full}</span>
             </NextLink>
           </li>
         ))}

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Hero from "@/components/Hero";
-import AnimatedSection from "@/components/AnimatedSection";
+import ArrowIcon from "@/components/ArrowIcon";
+import DocSection from "@/components/DocSection";
+import EmailTrackedLink from "@/components/EmailTrackedLink";
 import { Link } from "@/i18n/navigation";
 import StructuredData from "@/components/StructuredData";
 import ContactTrackedLink from "@/components/ContactTrackedLink";
@@ -138,202 +140,196 @@ export default async function Home({
     { title: t("insights3Title"), href: BLOG_ARTICLE_ROUTES.specDrivenDevelopment },
   ];
 
+  // "1–3 weeks. Written assessment …" → duration + output.
+  const splitEngagement = (desc: string) => {
+    const cut = desc.indexOf(". ");
+    return cut > 0
+      ? { duration: desc.slice(0, cut), output: desc.slice(cut + 2) }
+      : { duration: "", output: desc };
+  };
+
+  const readArticle = locale === "en" ? "Read article" : "Pročitajte članak";
+
   return (
     <>
       <StructuredData data={homepageSchemas} />
-      <Hero />
+      <Hero locale={locale} />
 
-      <section className="bg-white pt-12 pb-20 md:pt-20 md:pb-24" aria-labelledby="why-choose-us">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="mb-10 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("introEyebrow")}</span>
-            <p className="text-[17px] leading-[1.55] text-[var(--ink-mute)] sm:text-[18px]">
-              {t("introBody")}
-            </p>
-          </AnimatedSection>
-
-          <AnimatedSection className="mb-12 max-w-3xl md:mb-14">
-            <span className="section-eyebrow mb-4 block">{t("eyebrow")}</span>
-            <h2 id="why-choose-us" className="section-title mb-5">
-              {t("title")}
-            </h2>
-            <p className="section-lede max-w-2xl">
-              {t("lede")}
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {features.map((feature, index) => (
-              <AnimatedSection key={index} delay={index * 0.08}>
-                <div className="card-feature-light h-full transition-transform duration-200 hover:-translate-y-1">
-                  <h3 className="mb-3 text-[22px] font-light leading-[1.15] tracking-[-0.22px] text-[var(--ink)]">
-                    {feature.title}
-                  </h3>
-                  <p className="text-[15px] leading-[1.5] text-[var(--ink-mute)]">{feature.description}</p>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
+      <DocSection number="01" id="why-choose-us" title={t("title")} lede={t("lede")}>
+        <p className="max-w-[60ch] text-[19px] leading-[1.6] text-[var(--ink)] md:text-[20px]">
+          {t("introBody")}
+        </p>
+        <div className="mt-12">
+          {features.map((feature) => (
+            <div
+              key={feature.title}
+              className="grid gap-2 border-t border-[var(--rule)] py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8"
+            >
+              <h3 className="text-[19px] leading-[1.3] text-[var(--ink)]">{feature.title}</h3>
+              <p className="text-[16px] leading-[1.6] text-[var(--ink-2)]">{feature.description}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </DocSection>
 
-      <section className="bg-[var(--canvas-soft)] py-24" aria-labelledby="our-services">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="mb-14 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("servicesEyebrow")}</span>
-            <h2 id="our-services" className="section-title mb-5">
-              {t("servicesTitle")}
-            </h2>
-            <p className="section-lede max-w-2xl">
-              {t("servicesLede")}
-            </p>
-          </AnimatedSection>
-
-          <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {services.map((service, index) => (
-              <AnimatedSection key={index} delay={index * 0.08}>
-                <Link
-                  href={service.href}
-                  className="card-pricing flex h-full flex-col transition-transform duration-200 hover:-translate-y-1 focus-ring"
-                >
-                  <h3 className="mb-4 card-title-lg text-[var(--ink)]">
+      <DocSection
+        number="02"
+        id="our-services"
+        title={t("servicesTitle")}
+        lede={t("servicesLede")}
+        aside={
+          <Link
+            href={ROUTES.services}
+            className="link-arrow focus-ring text-[15px] font-semibold text-[var(--ink)] underline decoration-[var(--rule)] decoration-2 underline-offset-[5px] hover:decoration-[var(--signal)]"
+          >
+            {t("viewServices")}
+            <ArrowIcon className="ml-1.5" />
+          </Link>
+        }
+      >
+        <ul className="border-b border-[var(--rule)]">
+          {services.map((service, index) => (
+            <li key={service.title}>
+              <Link
+                href={service.href}
+                className="index-row link-arrow focus-ring gap-3 py-7 md:grid-cols-[3.5rem_minmax(0,1fr)] md:gap-0"
+              >
+                <span className="tabular pt-1 text-[14px] font-semibold text-[var(--ink-3)]">
+                  2.{index + 1}
+                </span>
+                <div>
+                  <h3 className="index-title text-[21px] leading-[1.25] text-[var(--ink)] md:text-[23px]">
                     {service.title}
                   </h3>
-                  <p className="mb-6 text-[15px] leading-[1.5] text-[var(--ink-mute)]">
+                  <span className="mt-3 block max-w-[62ch] text-[16px] leading-[1.6] text-[var(--ink-2)]">
                     {service.description}
-                  </p>
-                  <span className="mt-auto inline-flex items-center gap-2 text-[13px] font-medium text-[var(--primary-deep)]">
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--signal-ink)]">
                     {service.cta}
-                    <span aria-hidden>→</span>
+                    <ArrowIcon />
                   </span>
-                </Link>
-              </AnimatedSection>
-            ))}
-          </div>
-
-          <AnimatedSection className="text-center">
-            <Link
-              href={ROUTES.services}
-              className="button-primary-pill focus-ring"
-            >
-              {t("viewServices")}
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      <section className="bg-white py-24" aria-labelledby="engagement-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="mb-12 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("engagementEyebrow")}</span>
-            <h2 id="engagement-heading" className="section-title mb-5">
-              {t("engagementTitle")}
-            </h2>
-            <p className="section-lede max-w-2xl">
-              {t("engagementBody")}
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {engagementTypes.map((engagement, index) => (
-              <AnimatedSection key={index} delay={index * 0.08}>
-                <div className="card-feature-light h-full">
-                  <h3 className="mb-3 text-[20px] font-light leading-[1.15] tracking-[-0.2px] text-[var(--ink)]">
-                    {engagement.title}
-                  </h3>
-                  <p className="text-[15px] leading-[1.5] text-[var(--ink-mute)]">{engagement.desc}</p>
                 </div>
-              </AnimatedSection>
-            ))}
-          </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </DocSection>
+
+      <DocSection number="03" id="engagement-heading" title={t("engagementTitle")} lede={t("engagementBody")}>
+        <div
+          aria-hidden
+          className="hidden gap-6 pb-3 text-[13px] font-medium text-[var(--ink-3)] md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,6fr)]"
+        >
+          <span>{t("tableFormat")}</span>
+          <span>{t("tableDuration")}</span>
+          <span>{t("tableOutput")}</span>
         </div>
-      </section>
+        <ol className="border-b border-[var(--rule)]">
+          {engagementTypes.map((engagement) => {
+            const { duration, output } = splitEngagement(engagement.desc);
+            return (
+              <li
+                key={engagement.title}
+                className="grid gap-1.5 border-t border-[var(--rule-strong)] py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,6fr)] md:gap-6"
+              >
+                <h3 className="text-[19px] leading-[1.3] text-[var(--ink)]">{engagement.title}</h3>
+                <p className="tabular text-[16px] font-semibold leading-[1.5] text-[var(--signal-ink)]">
+                  {duration}
+                </p>
+                <p className="text-[16px] leading-[1.6] text-[var(--ink-2)]">{output}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </DocSection>
 
-      <section className="bg-[var(--canvas-soft)] py-24" aria-labelledby="insights-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="mb-12 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("insightsEyebrow")}</span>
-            <h2 id="insights-heading" className="section-title mb-5">
-              {t("insightsTitle")}
-            </h2>
-          </AnimatedSection>
+      <DocSection
+        number="04"
+        id="insights-heading"
+        title={t("insightsTitle")}
+        aside={
+          <Link
+            href={ROUTES.blog}
+            className="link-arrow focus-ring text-[15px] font-semibold text-[var(--ink)] underline decoration-[var(--rule)] decoration-2 underline-offset-[5px] hover:decoration-[var(--signal)]"
+          >
+            {t("viewBlog")}
+            <ArrowIcon className="ml-1.5" />
+          </Link>
+        }
+      >
+        <ul className="border-b border-[var(--rule)]">
+          {insights.map((insight) => (
+            <li key={insight.title}>
+              <Link
+                href={insight.href}
+                className="index-row link-arrow focus-ring gap-3 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline md:gap-8"
+              >
+                <h3 className="index-title text-[20px] leading-[1.3] text-[var(--ink)]">{insight.title}</h3>
+                <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--signal-ink)]">
+                  {readArticle}
+                  <ArrowIcon />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </DocSection>
 
-          <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {insights.map((insight, index) => (
-              <AnimatedSection key={index} delay={index * 0.08}>
-                <Link
-                  href={insight.href}
-                  className="card-feature-light flex h-full flex-col justify-between transition-transform duration-200 hover:-translate-y-1 focus-ring"
+      <DocSection number="05" id="faq-heading" title={t("faqTitle")}>
+        <div className="border-b border-[var(--rule)]">
+          {faqItems.map((item) => (
+            <details key={item.q} className="group border-t border-[var(--rule)]">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[18px] font-semibold leading-[1.35] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  className="mt-1.5 shrink-0 text-[var(--signal-ink)] transition-transform duration-200 group-open:rotate-45"
                 >
-                  <h3 className="mb-4 text-[18px] font-light leading-[1.25] tracking-[-0.18px] text-[var(--ink)]">
-                    {insight.title}
-                  </h3>
-                  <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--primary-deep)]">
-                    {locale === "en" ? "Read article" : "Pročitajte članak"}
-                    <span aria-hidden>→</span>
-                  </span>
-                </Link>
-              </AnimatedSection>
-            ))}
-          </div>
-
-          <AnimatedSection className="text-center">
-            <Link href={ROUTES.blog} className="button-secondary-pill focus-ring">
-              {t("viewBlog")}
-            </Link>
-          </AnimatedSection>
+                  <path d="M8 2.5v11M2.5 8h11" />
+                </svg>
+              </summary>
+              <p className="max-w-[65ch] pb-6 text-[16px] leading-[1.65] text-[var(--ink-2)]">{item.a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </DocSection>
 
-      <section className="bg-white py-24" aria-labelledby="faq-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="mb-12 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("faqEyebrow")}</span>
-            <h2 id="faq-heading" className="section-title mb-5">
-              {t("faqTitle")}
+      <section className="bg-[var(--ink)] text-white" aria-labelledby="cta-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-8">
+          <div className="lg:col-span-8">
+            <h2
+              id="cta-heading"
+              className="max-w-[20ch] text-[34px] leading-[1.05] tracking-[-0.025em] text-white [font-stretch:112%] md:text-[48px]"
+            >
+              {t("ctaTitle")}
             </h2>
-          </AnimatedSection>
-
-          <div className="mx-auto max-w-3xl divide-y divide-[var(--hairline)]">
-            {faqItems.map((item, index) => (
-              <AnimatedSection key={index} delay={index * 0.04}>
-                <details className="group py-6">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[18px] font-light leading-[1.3] tracking-[-0.18px] text-[var(--ink)]">
-                    <span>{item.q}</span>
-                    <span aria-hidden className="mt-1 text-[var(--primary-deep)] transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-4 text-[15px] leading-[1.6] text-[var(--ink-mute)]">
-                    {item.a}
-                  </p>
-                </details>
-              </AnimatedSection>
-            ))}
+            <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.6] text-white/75">{t("ctaLede")}</p>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-24" aria-labelledby="cta-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="card-cream-band grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <span className="section-eyebrow mb-4 block">{t("ctaEyebrow")}</span>
-              <h2 id="cta-heading" className="section-title mb-5">
-                {t("ctaTitle")}
-              </h2>
-              <p className="section-lede max-w-2xl">
-                {t("ctaLede")}
-              </p>
-            </div>
+          <div className="space-y-5 lg:col-span-4">
             <ContactTrackedLink
               href={ROUTES.contact}
               source="home_cta"
-              className="button-primary-pill focus-ring w-full sm:w-auto"
+              className="button-primary-pill focus-ring w-full"
             >
               {t("ctaButton")}
+              <ArrowIcon />
             </ContactTrackedLink>
-          </AnimatedSection>
+            <p className="text-[15px] text-white/75">
+              <EmailTrackedLink
+                href="mailto:ops@hotfix-doo.com"
+                source="home_cta"
+                className="font-medium text-white underline decoration-white/40 decoration-1 underline-offset-[5px] hover:decoration-white"
+              >
+                ops@hotfix-doo.com
+              </EmailTrackedLink>
+            </p>
+          </div>
         </div>
       </section>
     </>

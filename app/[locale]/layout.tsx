@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import Script from "next/script";
@@ -15,6 +16,15 @@ import {
   getFounderSchema,
 } from "@/lib/structuredData";
 import type { SiteLocale } from "@/lib/constants";
+
+// Archivo with its width axis: body text at normal width, headings set
+// semi-expanded via font-stretch. latin-ext covers Croatian.
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  display: "swap",
+  variable: "--font-archivo",
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -97,7 +107,7 @@ export default async function LocaleLayout({
   const htmlLang = loc === "hr" ? "hr-HR" : "en";
 
   return (
-    <html lang={htmlLang}>
+    <html lang={htmlLang} className={archivo.variable}>
       <head>
         <StructuredData
           data={[
@@ -131,8 +141,13 @@ export default async function LocaleLayout({
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
           <AnalyticsProvider />
+          <a href="#main" className="skip-link">
+            {loc === "hr" ? "Preskoči na sadržaj" : "Skip to content"}
+          </a>
           <Navbar />
-          <main className="min-h-screen pt-16">{children}</main>
+          <main id="main" className="min-h-screen pt-16">
+            {children}
+          </main>
           <Footer />
         </NextIntlClientProvider>
       </body>

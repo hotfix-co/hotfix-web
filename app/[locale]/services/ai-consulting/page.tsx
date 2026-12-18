@@ -247,7 +247,6 @@ export default async function AIConsultingPage({
 
       <section className="gradient-mesh relative overflow-hidden py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="pill-tag-soft mb-6">{text.eyebrow}</span>
           <h1 className="mb-6 hero-title">
             {text.heroTitle}
           </h1>

@@ -101,7 +101,7 @@ export default async function ClaudeCodeSubagentsArticle({ params }: { params: P
                 Instead of reviewing in the same session, I launch a subagent that can only read the code. I give it a specific scope, a list of risks, and an expected response format. Example prompt:
               </p>
               <div className="card-dashboard-mockup card-dashboard-mockup-dark overflow-x-auto p-6">
-                <pre className="whitespace-pre-wrap font-sans text-[13px] leading-6 text-white/85">
+                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-white/85">
 {`Launch a fresh subagent with read-only access and review the implementation of this flow.
 Do not use context from our previous discussion.
 
@@ -217,7 +217,7 @@ Return findings as a prioritized list with file:line references.`}
                 format odgovora. Primjer prompta:
               </p>
               <div className="card-dashboard-mockup card-dashboard-mockup-dark overflow-x-auto p-6">
-                <pre className="whitespace-pre-wrap font-sans text-[13px] leading-6 text-white/85">
+                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-white/85">
 {`Pokreni svježi subagent s read-only pristupom i pregledaj implementaciju ovog flowa.
 Ne koristi kontekst iz naše prethodne rasprave.
 

@@ -32,27 +32,23 @@
     "location": "Zagreb, Hrvatska"
   },
   "hero": {
-    "tagline": "AI workflowi • Consulting • Engineering",
     "subtitle": "AI i software consulting iz Hrvatske, za product timove iz EU i SAD-a koji žele brže tehničke odluke i pouzdaniju isporuku.",
     "description": "HOTFIX d.o.o. pomaže timovima iz EU i SAD-a uvesti AI u stvarne workflowe, modernizirati codebase i isporučivati software bez gubitka kontrole nad kvalitetom, sigurnošću i ownershipom. Claude Code enablement, arhitektura i seniorski engineering.",
     "ctaServices": "Pogledajte usluge",
-    "ctaContact": "Dogovorite razgovor",
-    "techAI": "AI workflowi",
-    "techSoftware": "Software consulting",
-    "techCustom": "Custom software",
-    "techClaude": "Claude Code",
-    "consoleTitle": "delivery konzola",
-    "apiLabel": "API sloj",
-    "mobileLabel": "Mobile izdanje",
-    "webLabel": "Web vitals",
-    "readiness": "Spremnost izdanja",
-    "deployLabel": "hotfix.deploy.ts",
-    "area": "Područje",
-    "status": "Status",
-    "deadline": "Rok",
-    "stable": "stabilno",
-    "review": "pregled",
-    "beta": "beta"
+    "mastheadFounded": "Osnovano",
+    "mastheadFoundedValue": "2022.",
+    "mastheadBase": "Sjedište",
+    "mastheadFounder": "Osnivač",
+    "mastheadHours": "Radno vrijeme",
+    "mastheadHoursValue": "pon–pet, 09:00–17:00 CET",
+    "mastheadLanguages": "Jezici",
+    "mastheadLanguagesValue": "hrvatski, engleski",
+    "mastheadStatus": "Status",
+    "startTitle": "Kako počinje suradnja",
+    "startStep1": "Pošaljete kontekst: što gradite i gdje zapinje isporuka.",
+    "startStep2": "Kratki discovery razgovor.",
+    "startStep3": "Pisana ponuda s opsegom, deliverableima, rokom i cijenom u eurima, potpisana prije početka rada.",
+    "startEmail": "Ili pišite izravno na"
   },
   "home": {
     "introEyebrow": "tko smo",
@@ -114,7 +110,10 @@
     "ctaEyebrow": "sljedeći korak",
     "ctaTitle": "Imate codebase, proces ili AI ideju koju treba razraditi?",
     "ctaLede": "Pošaljite nam kratak opis. Javit ćemo se s jasnim prvim korakom (discovery, advisory ili implementacija) i pisanom ponudom ako postoji fit.",
-    "ctaButton": "Dogovorite razgovor"
+    "ctaButton": "Dogovorite razgovor",
+    "tableFormat": "Oblik suradnje",
+    "tableDuration": "Trajanje",
+    "tableOutput": "Što dobivate"
   },
   "about": {
     "title": "O nama - AI i software consulting",

@@ -1,79 +1,150 @@
 @import "tailwindcss";
 
+/*
+ * HOTFIX design system: "Decision document".
+ * White paper, ink-black type, hairline rules, one signal colour taken from
+ * the logo. Square corners, no shadows. See DESIGN.md.
+ */
 :root {
-  --primary: #f97316;
-  --primary-deep: #ea580c;
-  --primary-press: #c2410c;
-  --primary-soft: #fb923c;
-  --primary-bg-subdued-hover: #fed7aa;
-  --brand-dark-900: #10233a;
-  --ink: #0d253d;
-  --ink-secondary: #273951;
-  --ink-mute: #64748d;
-  --ink-mute-2: #61718a;
-  --on-primary: #ffffff;
-  --canvas: #ffffff;
-  --canvas-soft: #f6f9fc;
-  --canvas-cream: #f5e9d4;
-  --hairline: #e3e8ee;
-  --hairline-input: #a8c3de;
-  --ruby: #dc2626;
-  --magenta: #fb923c;
-  --lemon: #9b6829;
-  --shadow-blue: 0, 55, 112;
+  --paper: #ffffff;
+  --paper-2: #f3f3f0;
+  --ink: #141414;
+  --ink-2: #3a3a38;
+  --ink-3: #5c5c58;
+  --rule: #d9d9d4;
+  --rule-strong: #141414;
+  /* Signal: the logo's red-orange. Marks only (dots, rules, large numerals). */
+  --signal: #e8380d;
+  /* Signal as text on paper (5.4:1) and as the primary button fill. */
+  --signal-ink: #c8310b;
+  --signal-press: #a82a09;
+  /* Signal as text on ink (6.5:1). */
+  --signal-on-ink: #ff6a3d;
 
-  --background: var(--canvas);
+  /* Legacy names used by long-form pages, mapped onto the palette above. */
+  --primary: var(--signal-ink);
+  --primary-deep: var(--signal-ink);
+  --primary-press: var(--signal-press);
+  --primary-soft: var(--signal);
+  --primary-bg-subdued-hover: #fbe3da;
+  --brand-dark-900: var(--ink);
+  --ink-secondary: var(--ink-2);
+  --ink-mute: var(--ink-3);
+  --ink-mute-2: var(--ink-3);
+  --on-primary: #ffffff;
+  --canvas: var(--paper);
+  --canvas-soft: var(--paper-2);
+  --canvas-cream: var(--paper-2);
+  --hairline: var(--rule);
+  --hairline-input: #8a8a85;
+  --ruby: #b42318;
+  --magenta: var(--signal);
+  --lemon: #7a5410;
+
+  --background: var(--paper);
   --foreground: var(--ink);
 
-  /* Backwards-compatible aliases for older page classes. */
-  --primary-red: var(--primary-deep);
-  --primary-orange: var(--primary-soft);
-  --gray-50: var(--canvas-soft);
-  --gray-100: #eef3f8;
-  --gray-200: var(--hairline);
-  --gray-300: var(--hairline-input);
-  --gray-400: #92a0b4;
-  --gray-500: var(--ink-mute);
-  --gray-600: var(--ink-mute);
-  --gray-700: var(--ink-secondary);
-  --gray-800: #182c46;
+  --primary-red: var(--signal-ink);
+  --primary-orange: var(--signal);
+  --gray-50: var(--paper-2);
+  --gray-100: var(--paper-2);
+  --gray-200: var(--rule);
+  --gray-300: var(--rule);
+  --gray-400: #8a8a85;
+  --gray-500: var(--ink-3);
+  --gray-600: var(--ink-3);
+  --gray-700: var(--ink-2);
+  --gray-800: var(--ink-2);
   --gray-900: var(--ink);
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-pill: 9999px;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-soft);
-  --color-accent: var(--primary-soft);
+  --color-accent: var(--signal);
+  --color-brand-red: var(--signal-ink);
+  --color-brand-orange: var(--signal);
+}
 
-  --color-brand-red: var(--primary);
-  --color-brand-orange: var(--primary-soft);
+html {
+  scroll-behavior: smooth;
+  /* Keeps anchors and keyboard focus clear of the fixed 64px header. */
+  scroll-padding-top: 88px;
+  color-scheme: light;
+  scrollbar-color: #8a8a85 var(--paper);
+  -webkit-tap-highlight-color: rgba(200, 49, 11, 0.12);
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus-visible {
+  transform: none;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-feature-settings: "ss01";
-  font-weight: 300;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
   text-rendering: optimizeLegibility;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  font-stretch: 110%;
+  text-wrap: balance;
+}
+
+h4,
+h5,
+h6 {
+  font-weight: 600;
 }
 
 ::selection {
-  background: var(--primary-bg-subdued-hover);
-  color: var(--primary-deep);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+input,
+textarea {
+  caret-color: var(--signal-ink);
 }
 
 button,
@@ -83,297 +154,325 @@ select {
   font: inherit;
 }
 
-.gradient-primary {
-  background: var(--primary);
-  border-radius: var(--radius-pill);
-  color: var(--on-primary);
+/* Outline colour is set at rest so colour transitions never animate it. */
+:where(a, button, summary, input, textarea, select, [tabindex]) {
+  outline-color: var(--signal-ink);
 }
 
-.text-gradient {
-  background: linear-gradient(90deg, var(--primary-press) 0%, var(--primary-deep) 45%, var(--primary-soft) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:focus-visible {
+  outline: 2px solid var(--signal-ink);
+  outline-offset: 3px;
 }
 
-.gradient-mesh {
-  background:
-    radial-gradient(circle at 8% 18%, rgba(246, 249, 252, 0.98) 0 13rem, transparent 23rem),
-    radial-gradient(circle at 28% 10%, rgba(245, 233, 212, 0.42) 0 12rem, transparent 25rem),
-    radial-gradient(circle at 50% 7%, rgba(251, 146, 60, 0.16) 0 13rem, transparent 28rem),
-    radial-gradient(circle at 71% 11%, rgba(249, 115, 22, 0.12) 0 11rem, transparent 26rem),
-    radial-gradient(circle at 91% 17%, rgba(168, 195, 222, 0.42) 0 10rem, transparent 23rem),
-    linear-gradient(180deg, #f8fafc 0%, var(--canvas) 74%);
+.focus-ring {
+  outline: 2px none var(--signal-ink);
+  outline-offset: 3px;
 }
 
-header.relative.bg-gradient-to-br,
-section.relative.bg-gradient-to-br {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(246, 249, 252, 0.98) 0 12rem, transparent 23rem),
-    radial-gradient(circle at 39% 8%, rgba(251, 146, 60, 0.16) 0 13rem, transparent 28rem),
-    radial-gradient(circle at 73% 12%, rgba(249, 115, 22, 0.10) 0 10rem, transparent 24rem),
-    radial-gradient(circle at 92% 18%, rgba(168, 195, 222, 0.36) 0 9rem, transparent 22rem),
-    linear-gradient(180deg, #f8fafc 0%, var(--canvas) 76%);
-}
-
-.button-primary-pill,
-.button-secondary-pill,
-.button-on-dark {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-pill);
-  padding: 8px 16px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1;
-  transition:
-    background-color 180ms ease-out,
-    border-color 180ms ease-out,
-    color 180ms ease-out,
-    transform 180ms ease-out,
-    box-shadow 180ms ease-out;
-}
-
-.button-primary-pill {
-  background: var(--primary);
-  color: var(--on-primary);
-  box-shadow: rgba(var(--shadow-blue), 0.08) 0 8px 24px, rgba(var(--shadow-blue), 0.04) 0 2px 6px;
-}
-
-.button-primary-pill:hover {
-  background: var(--primary-deep);
-  transform: translateY(-1px);
-}
-
-.button-primary-pill:active {
-  background: var(--primary-press);
-  transform: translateY(0);
-}
-
-.button-secondary-pill {
-  background: var(--canvas);
-  border: 1px solid var(--primary);
-  color: var(--primary);
-}
-
-.button-secondary-pill:hover {
-  background: var(--canvas-soft);
-}
-
-.button-on-dark {
-  background: var(--brand-dark-900);
-  color: var(--on-primary);
-}
-
-.pill-tag-soft {
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--radius-pill);
-  background: var(--primary-bg-subdued-hover);
-  color: var(--primary-deep);
-  padding: 4px 8px;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.1px;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-
-.pill-tag-soft.normal-case {
-  text-transform: none;
-}
-
-.card-feature-light,
-.card-pricing,
-.card-cream-band,
-.card-dashboard-mockup {
-  border-radius: var(--radius-lg);
-}
-
-.card-feature-light,
-.card-pricing {
-  background: var(--canvas);
-  border: 1px solid var(--hairline);
-  box-shadow: rgba(var(--shadow-blue), 0.06) 0 1px 3px;
-  transition:
-    border-color 200ms ease-out,
-    box-shadow 200ms ease-out,
-    transform 200ms ease-out;
-}
-
-.card-feature-light:hover,
-.card-pricing:hover {
-  border-color: rgba(249, 115, 22, 0.28);
-  box-shadow:
-    rgba(var(--shadow-blue), 0.08) 0 10px 24px,
-    rgba(var(--shadow-blue), 0.04) 0 2px 6px;
-}
-
-a.card-feature-light:focus-visible,
-button.card-feature-light:focus-visible,
-a.card-pricing:focus-visible {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow:
-    0 0 0 3px rgba(249, 115, 22, 0.22),
-    rgba(var(--shadow-blue), 0.08) 0 10px 24px;
-}
-
-.card-feature-light,
-.card-pricing,
-.card-cream-band {
-  padding: 24px;
-}
-
-@media (min-width: 768px) {
-  .card-feature-light,
-  .card-pricing,
-  .card-cream-band {
-    padding: 32px;
-  }
-}
-
-.card-cream-band {
-  background: var(--canvas-cream);
-  color: var(--ink);
-}
-
-.card-dashboard-mockup {
-  background: var(--canvas);
-  box-shadow: rgba(var(--shadow-blue), 0.08) 0 8px 24px, rgba(var(--shadow-blue), 0.04) 0 2px 6px;
-  font-feature-settings: "ss01", "tnum";
-}
-
-.card-dashboard-mockup-dark {
-  background: var(--brand-dark-900);
-  color: var(--on-primary);
+.focus-ring:focus-visible {
+  outline-style: solid;
 }
 
 .tabular {
-  font-feature-settings: "ss01", "tnum";
-  letter-spacing: -0.42px;
+  font-variant-numeric: tabular-nums;
 }
 
-.section-eyebrow {
-  color: var(--primary-deep);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.1px;
-  line-height: 1.15;
-  text-transform: uppercase;
+/* ---------- Page headers ---------- */
+
+.gradient-mesh,
+header.relative.bg-gradient-to-br,
+section.relative.bg-gradient-to-br {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* ---------- Type ---------- */
+
+.display-title {
+  color: var(--ink);
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-stretch: 112%;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .hero-title {
   color: var(--ink);
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  font-weight: 300;
-  letter-spacing: -0.022em;
-  line-height: 1.06;
-  text-wrap: balance;
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-stretch: 112%;
+  font-weight: 620;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
 }
 
 .section-title {
   color: var(--ink);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-  text-wrap: balance;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-stretch: 112%;
+  font-weight: 620;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+}
+
+/* Section headings set in the margin column of a DocSection. */
+.doc-margin .section-title {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
 }
 
 .card-title-lg {
   color: var(--ink);
-  font-size: 22px;
-  font-weight: 300;
-  letter-spacing: -0.015em;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
   line-height: 1.2;
 }
 
 @media (min-width: 768px) {
   .card-title-lg {
-    font-size: 26px;
-    line-height: 1.15;
+    font-size: 23px;
   }
 }
 
 .section-lede {
-  color: var(--ink-mute);
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.5;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
-.focus-ring {
-  outline: none;
+.section-eyebrow {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.focus-ring:focus-visible {
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+/* Section number in the margin column of a document section. */
+.section-number {
+  color: var(--signal-ink);
+  font-size: 15px;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1;
 }
 
-/* Tokenize common legacy utility usage across existing long-form pages. */
-.bg-white { background-color: var(--canvas); }
-.bg-gray-50 { background-color: var(--canvas-soft); }
-.bg-gray-100 { background-color: #eef3f8; }
-.bg-gray-900 { background-color: var(--brand-dark-900); }
+/* ---------- Buttons ---------- */
+
+.button-primary-pill,
+.button-secondary-pill,
+.button-on-dark,
+.button-ink {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.button-primary-pill {
+  background: var(--signal-ink);
+  color: #ffffff;
+}
+
+.button-primary-pill:hover {
+  background: var(--signal-press);
+}
+
+.button-ink {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.button-ink:hover {
+  background: var(--signal-ink);
+}
+
+.button-secondary-pill {
+  background: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.button-secondary-pill:hover {
+  background: var(--paper-2);
+}
+
+.button-on-dark {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.button-on-dark:hover {
+  border-color: #ffffff;
+}
+
+.button-primary-pill .arrow,
+.button-ink .arrow,
+.link-arrow .arrow {
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.button-primary-pill:hover .arrow,
+.button-ink:hover .arrow,
+.link-arrow:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Labels and tags ---------- */
+
+.pill-tag-soft {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.status-mark {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  flex: none;
+  background: var(--signal);
+}
+
+/* ---------- Blocks ---------- */
+
+.card-feature-light,
+.card-pricing {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 20px 0 0;
+  transition: box-shadow 160ms ease-out;
+}
+
+a.card-feature-light:hover,
+a.card-pricing:hover,
+a:hover > .card-feature-light {
+  box-shadow: inset 0 2px 0 var(--signal);
+}
+
+a.card-feature-light:hover h3,
+a.card-pricing:hover h3,
+a:hover > .card-feature-light h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.card-cream-band {
+  background: var(--paper-2);
+  border-top: 1px solid var(--rule-strong);
+  border-radius: 0;
+  color: var(--ink);
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .card-cream-band {
+    padding: 32px;
+  }
+}
+
+.card-dashboard-mockup {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.card-dashboard-mockup-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.card-dashboard-mockup-dark .card-title-lg,
+.card-dashboard-mockup-dark .section-title,
+.card-dashboard-mockup-dark h2,
+.card-dashboard-mockup-dark h3 {
+  color: #ffffff;
+}
+
+/* Ruled index row: a full-width link row in a document list. */
+.index-row {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+a.index-row:hover .index-title {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Legacy utility mapping for long-form pages ---------- */
+
+.bg-white { background-color: var(--paper); }
+.bg-gray-50,
+.bg-gray-100 { background-color: var(--paper-2); }
+.bg-gray-900 { background-color: var(--ink); }
 .border-gray-100,
 .border-gray-200,
 .border-gray-300,
-.border-gray-800 { border-color: var(--hairline); }
+.border-gray-800 { border-color: var(--rule); }
 .text-gray-900 { color: var(--ink); }
 .text-gray-800,
-.text-gray-700 { color: var(--ink-secondary); }
+.text-gray-700 { color: var(--ink-2); }
 .text-gray-600,
 .text-gray-500,
-.text-gray-400 { color: var(--ink-mute); }
-.text-white { color: var(--on-primary); }
-.font-bold { font-weight: 300; }
-.font-semibold,
-.font-medium { font-weight: 400; }
-.rounded-2xl { border-radius: var(--radius-lg); }
-.rounded-xl { border-radius: var(--radius-md); }
-.rounded-lg { border-radius: var(--radius-sm); }
+.text-gray-400 { color: var(--ink-3); }
+.text-white { color: #ffffff; }
+.font-bold,
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.rounded-2xl,
+.rounded-xl,
+.rounded-lg { border-radius: 0; }
 .shadow-sm,
 .shadow-md,
-.shadow-lg {
-  box-shadow: rgba(var(--shadow-blue), 0.08) 0 1px 3px;
-}
+.shadow-lg,
 .shadow-xl,
-.shadow-2xl {
-  box-shadow: rgba(var(--shadow-blue), 0.08) 0 8px 24px, rgba(var(--shadow-blue), 0.04) 0 2px 6px;
+.shadow-2xl { box-shadow: none; }
+
+/* ---------- Motion: one authored moment ---------- */
+
+/* The home masthead rule is drawn once, left to right, on load. */
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-@media (max-width: 767px) {
-  .button-primary-pill,
-  .button-secondary-pill,
-  .button-on-dark {
-    min-height: 44px;
-  }
+.masthead-rule {
+  transform-origin: left center;
+  animation: rule-draw 1100ms var(--ease-out-expo) both;
 }
-
-/* CSS-only entry animation. Deterministic end state (opacity:1) so content
-   is always visible even if JS never runs. */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.fade-in-up-delay-1 { animation-delay: 0.08s; }
-.fade-in-up-delay-2 { animation-delay: 0.16s; }
-.fade-in-up-delay-3 { animation-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in-up,
-  .fade-in-up-delay-1,
-  .fade-in-up-delay-2,
-  .fade-in-up-delay-3 {
-    animation: none;
-  }
+  html { scroll-behavior: auto; }
+  .masthead-rule { animation: none; }
 }

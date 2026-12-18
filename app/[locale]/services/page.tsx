@@ -199,7 +199,6 @@ export default async function ServicesPage({
       <section className="gradient-mesh relative overflow-hidden py-24" aria-labelledby="services-hero">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:items-end">
           <div>
-            <span className="pill-tag-soft mb-6">{t("heroEyebrow")}</span>
             <h1 id="services-hero" className="mb-6 hero-title">
               {t("heroTitle")}
             </h1>
@@ -232,17 +231,17 @@ export default async function ServicesPage({
           </div>
 
           <div className="grid gap-5 sm:grid-cols-3">
-            <Link href={I18N_ROUTES.aiConsulting} className="card-feature-light group transition-transform duration-200 hover:-translate-y-1">
+            <Link href={I18N_ROUTES.aiConsulting} className="card-feature-light group">
               <h3 className="mb-2 text-[20px] font-light leading-[1.3] tracking-[-0.2px] text-[var(--ink)]">{t("specAI")}</h3>
               <p className="text-[14px] leading-[1.45] text-[var(--ink-mute)]">{t("specAIDesc")}</p>
             </Link>
 
-            <Link href={I18N_ROUTES.quality} className="card-feature-light group transition-transform duration-200 hover:-translate-y-1">
+            <Link href={I18N_ROUTES.quality} className="card-feature-light group">
               <h3 className="mb-2 text-[20px] font-light leading-[1.3] tracking-[-0.2px] text-[var(--ink)]">{t("specQuality")}</h3>
               <p className="text-[14px] leading-[1.45] text-[var(--ink-mute)]">{t("specQualityDesc")}</p>
             </Link>
 
-            <Link href={I18N_ROUTES.productivity} className="card-feature-light group transition-transform duration-200 hover:-translate-y-1">
+            <Link href={I18N_ROUTES.productivity} className="card-feature-light group">
               <h3 className="mb-2 text-[20px] font-light leading-[1.3] tracking-[-0.2px] text-[var(--ink)]">{t("specProductivity")}</h3>
               <p className="text-[14px] leading-[1.45] text-[var(--ink-mute)]">{t("specProductivityDesc")}</p>
             </Link>
@@ -271,7 +270,6 @@ export default async function ServicesPage({
       <section className="bg-[var(--canvas-soft)] py-24" aria-labelledby="technology-stack">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("stackEyebrow")}</span>
             <h2 id="technology-stack" className="section-title mb-5">
               {t("stackTitle")}
             </h2>
@@ -308,7 +306,6 @@ export default async function ServicesPage({
       <section className="py-24" aria-labelledby="development-process">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("processEyebrow")}</span>
             <h2 id="development-process" className="section-title mb-5">
               {t("processTitle")}
             </h2>

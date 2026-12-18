@@ -183,7 +183,6 @@ export default async function PrivacyPage({
       <StructuredData data={breadcrumbSchema} />
       <section className="gradient-mesh py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="pill-tag-soft mb-6">{text.eyebrow}</span>
           <h1 className="mb-6 hero-title">
             {text.title}
           </h1>

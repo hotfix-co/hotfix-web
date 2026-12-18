@@ -32,27 +32,23 @@
     "location": "Zagreb, Croatia"
   },
   "hero": {
-    "tagline": "AI Workflows • Consulting • Engineering",
     "subtitle": "Nearshore AI and software consulting from Croatia — for EU and US product teams that want faster technical decisions and reliable delivery.",
     "description": "HOTFIX d.o.o. is a Zagreb-based AI and software consulting firm. We help EU and US teams adopt AI in real workflows, modernize codebases, and ship software without losing control of quality, security, or ownership. Claude Code enablement, architecture, and senior engineering — in your timezone.",
     "ctaServices": "View services",
-    "ctaContact": "Book a call",
-    "techAI": "AI workflows",
-    "techSoftware": "Software consulting",
-    "techCustom": "Custom software",
-    "techClaude": "Claude Code",
-    "consoleTitle": "delivery console",
-    "apiLabel": "API layer",
-    "mobileLabel": "Mobile release",
-    "webLabel": "Web vitals",
-    "readiness": "Release readiness",
-    "deployLabel": "hotfix.deploy.ts",
-    "area": "Area",
-    "status": "Status",
-    "deadline": "Deadline",
-    "stable": "stable",
-    "review": "review",
-    "beta": "beta"
+    "mastheadFounded": "Founded",
+    "mastheadFoundedValue": "2022",
+    "mastheadBase": "Based in",
+    "mastheadFounder": "Founder",
+    "mastheadHours": "Hours",
+    "mastheadHoursValue": "Mon–Fri, 09:00–17:00 CET",
+    "mastheadLanguages": "Languages",
+    "mastheadLanguagesValue": "English, Croatian",
+    "mastheadStatus": "Status",
+    "startTitle": "How a project starts",
+    "startStep1": "You send context: what you are building and where delivery stalls.",
+    "startStep2": "A short discovery call.",
+    "startStep3": "A written proposal with scope, deliverables, timeline and price in EUR, signed before work starts.",
+    "startEmail": "Or write directly to"
   },
   "home": {
     "introEyebrow": "who we are",
@@ -114,7 +110,10 @@
     "ctaEyebrow": "next step",
     "ctaTitle": "Have a codebase, process, or AI idea that needs grounding?",
     "ctaLede": "Send the context. We'll respond with a clear first step — discovery, advisory, or implementation — and a written proposal if there's fit.",
-    "ctaButton": "Book a discovery call"
+    "ctaButton": "Book a discovery call",
+    "tableFormat": "Format",
+    "tableDuration": "Duration",
+    "tableOutput": "What you get"
   },
   "about": {
     "title": "About - AI & software consulting",

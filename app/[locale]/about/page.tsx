@@ -139,7 +139,6 @@ export default async function AboutPage({
       <section className="gradient-mesh relative overflow-hidden py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="pill-tag-soft mb-6">{t("heroEyebrow")}</span>
             <h1 className="mb-6 hero-title">
               {t("heroTitle")}
             </h1>
@@ -154,7 +153,6 @@ export default async function AboutPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="section-eyebrow mb-4 block">{t("storyEyebrow")}</span>
               <h2 id="our-story" className="section-title mb-6">
                 {t("storyTitle")}
               </h2>
@@ -196,7 +194,6 @@ export default async function AboutPage({
       <section className="bg-[var(--canvas-soft)] py-24" aria-labelledby="mission-values">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("principlesEyebrow")}</span>
             <h2 id="mission-values" className="section-title mb-5">
               {t("principlesTitle")}
             </h2>
@@ -247,7 +244,6 @@ export default async function AboutPage({
       <section className="py-24" aria-labelledby="our-expertise">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("techEyebrow")}</span>
             <h2 id="our-expertise" className="section-title mb-5">
               {t("techTitle")}
             </h2>
@@ -347,7 +343,6 @@ export default async function AboutPage({
       <section className="bg-[var(--canvas-soft)] py-24" aria-labelledby="our-approach">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 max-w-3xl">
-            <span className="section-eyebrow mb-4 block">{t("processEyebrow")}</span>
             <h2 id="our-approach" className="section-title mb-5">
               {t("processTitle")}
             </h2>
@@ -408,7 +403,6 @@ export default async function AboutPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="card-cream-band grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <span className="section-eyebrow mb-4 block">{t("ctaEyebrow")}</span>
               <h2 id="about-cta" className="section-title mb-5">
                 {t("ctaTitle")}
               </h2>

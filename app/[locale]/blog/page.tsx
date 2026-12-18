@@ -159,7 +159,6 @@ export default async function BlogPage({
       <section className="gradient-mesh relative overflow-hidden pt-20 pb-14 md:pt-24 md:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="pill-tag-soft mb-6">{t("heroEyebrow")}</span>
             <h1 className="mb-5 text-[40px] font-light leading-[1.07] tracking-[-0.022em] text-[var(--ink)] text-balance md:text-[52px] md:leading-[1.05]">
               {t("heroTitle")}
             </h1>
@@ -171,9 +170,9 @@ export default async function BlogPage({
       </section>
 
       {/* All Posts Grid */}
-      <section className="pt-2 pb-20 md:pb-24">
+      <section className="pt-12 pb-20 md:pt-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
             {sortedPosts.map((post) => {
               const blogHref = slugToInternalBlogPath(post.slug) as IntlHref;
               return (

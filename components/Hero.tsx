@@ -1,147 +1,128 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import ArrowIcon from "@/components/ArrowIcon";
 import ContactTrackedLink from "@/components/ContactTrackedLink";
+import EmailTrackedLink from "@/components/EmailTrackedLink";
 import { ROUTES } from "@/lib/constants";
 
-export default function Hero() {
-  const t = useTranslations("hero");
+/**
+ * Splits the headline after its first clause ("… from Croatia — for EU …" or
+ * "… iz Hrvatske, za …") so the lead can be set large. The text content of the
+ * H1 stays exactly the translated string.
+ */
+function splitHeadline(headline: string): [string, string] {
+  const match = /\s—\s|,\s/.exec(headline);
+  if (!match || match.index === 0) return [headline, ""];
+  const cut = match[0].startsWith(",") ? match.index + 1 : match.index;
+  return [headline.slice(0, cut), headline.slice(cut)];
+}
 
-  const deliveryRows = [
-    { label: t("apiLabel"), value: "99.98%", tone: "bg-[var(--primary-soft)]" },
-    { label: t("mobileLabel"), value: "1.4s", tone: "bg-[var(--primary-deep)]" },
-    { label: t("webLabel"), value: "A", tone: "bg-[var(--primary)]" },
+export default async function Hero({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: "hero" });
+  const footer = await getTranslations({ locale, namespace: "footer" });
+  const home = await getTranslations({ locale, namespace: "home" });
+
+  const [lead, rest] = splitHeadline(t("subtitle"));
+
+  const facts = [
+    // `wide` facts are left out of the compact phone masthead; the intro
+    // paragraph states them too.
+    { label: t("mastheadFounded"), value: t("mastheadFoundedValue"), wide: false },
+    { label: t("mastheadBase"), value: footer("location"), wide: false },
+    { label: t("mastheadFounder"), value: "Josip Budalić", wide: true },
+    { label: t("mastheadHours"), value: t("mastheadHoursValue"), wide: false },
+    { label: t("mastheadLanguages"), value: t("mastheadLanguagesValue"), wide: true },
   ];
 
-  const techTags = [t("techAI"), t("techSoftware"), t("techClaude")];
+  const steps = [t("startStep1"), t("startStep2"), t("startStep3")];
 
   return (
-    <section className="relative isolate overflow-hidden bg-white lg:min-h-[720px]" aria-labelledby="home-hero">
-      <div className="gradient-mesh absolute inset-x-0 top-0 -z-10 h-[62%]" />
+    <section className="bg-white" aria-labelledby="home-hero">
+      {/* Masthead: the facts a buyer checks first. */}
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 md:pt-8 lg:px-8">
+        <div aria-hidden className="masthead-rule h-px bg-[var(--rule-strong)]" />
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-[var(--rule)] py-4 sm:grid-cols-3 sm:gap-y-4 sm:py-5 lg:grid-cols-6">
+          {facts.map((fact) => (
+            <div key={fact.label} className={`min-w-0 ${fact.wide ? "hidden sm:block" : ""}`}>
+              <dt className="text-[12px] font-medium text-[var(--ink-3)]">{fact.label}</dt>
+              <dd className="mt-1 text-[14px] font-medium leading-[1.35] text-[var(--ink)]">{fact.value}</dd>
+            </div>
+          ))}
+          <div className="min-w-0">
+            <dt className="text-[12px] font-medium text-[var(--ink-3)]">{t("mastheadStatus")}</dt>
+            <dd className="mt-1 flex items-center gap-2 text-[14px] font-medium leading-[1.35] text-[var(--ink)]">
+              <span aria-hidden className="status-mark" />
+              {footer("availability")}
+            </dd>
+          </div>
+        </dl>
+      </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-24">
-        <div className="max-w-2xl fade-in-up">
-          <span className="pill-tag-soft mb-7">{t("tagline")}</span>
-          <h1
-            id="home-hero"
-            className="mb-7 text-[36px] font-light leading-[1.08] tracking-[-0.022em] text-[var(--ink)] text-balance sm:text-[44px] sm:leading-[1.05] lg:text-[50px] lg:leading-[1.05]"
-          >
-            {t("subtitle")}
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 pt-10 pb-16 sm:px-6 md:pt-16 md:pb-24 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div className="lg:col-span-8 lg:pr-10">
+          <h1 id="home-hero" className="text-[var(--ink)]">
+            <span className="display-title block">{lead}</span>
+            {rest ? (
+              <span className="mt-6 block max-w-[36ch] text-[21px] font-normal leading-[1.35] tracking-[-0.01em] text-[var(--ink-2)] [font-stretch:100%] sm:text-[24px]">
+                {rest}
+              </span>
+            ) : null}
           </h1>
-          <p className="mb-10 max-w-xl text-[17px] leading-[1.5] text-[var(--ink-mute)] sm:text-[18px]">
+          <p className="mt-8 max-w-[62ch] text-[17px] leading-[1.65] text-[var(--ink-2)]">
             {t("description")}
           </p>
+        </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href={ROUTES.services}
-              className="button-primary-pill focus-ring"
-            >
-              {t("ctaServices")}
-            </Link>
+        {/* Action panel: how an engagement starts, and the way to start it. */}
+        <aside
+          aria-labelledby="home-start"
+          className="self-start border border-[var(--rule-strong)] bg-white lg:col-span-4"
+        >
+          <h2
+            id="home-start"
+            className="border-b border-[var(--rule)] px-6 py-4 text-[15px] font-semibold text-[var(--ink)]"
+          >
+            {t("startTitle")}
+          </h2>
+          <ol className="px-6 pt-2">
+            {steps.map((step, index) => (
+              <li
+                key={step}
+                className="grid grid-cols-[1.75rem_1fr] gap-2 border-b border-[var(--rule)] py-4 text-[15px] leading-[1.5] text-[var(--ink-2)] last:border-b-0"
+              >
+                <span className="section-number pt-[0.2em]">{index + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="space-y-4 px-6 pt-2 pb-6">
             <ContactTrackedLink
               href={ROUTES.contact}
               source="hero"
-              className="button-secondary-pill focus-ring"
+              className="button-primary-pill focus-ring w-full"
             >
-              {t("ctaContact")}
+              {home("ctaButton")}
+              <ArrowIcon />
             </ContactTrackedLink>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2">
-            {techTags.map((tech, i) => (
-              <span key={tech} className="flex items-center gap-x-5">
-                <span className="text-[13px] tracking-[-0.01em] text-[var(--ink-secondary)]">{tech}</span>
-                {i < techTags.length - 1 && <span aria-hidden className="h-1 w-1 rounded-full bg-[var(--hairline-input)]" />}
-              </span>
-            ))}
-          </div>
-
-          <div className="card-dashboard-mockup mt-8 grid grid-cols-3 gap-2.5 p-3 md:hidden">
-            {deliveryRows.map((row) => (
-              <div key={row.label} className="rounded-[var(--radius-md)] border border-[var(--hairline)] bg-white px-2.5 py-3">
-                <div className={`mb-2.5 h-1.5 w-7 rounded-full ${row.tone}`} />
-                <p className="text-[10px] leading-[1.3] text-[var(--ink-mute)]">{row.label}</p>
-                <p className="tabular mt-1 text-[16px] leading-[1.1] tracking-[-0.2px] text-[var(--ink)]">{row.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="card-dashboard-mockup relative mx-auto hidden w-full max-w-[720px] overflow-hidden p-4 sm:p-6 md:block fade-in-up fade-in-up-delay-2">
-          <div className="mb-4 flex items-center justify-between border-b border-[var(--hairline)] pb-4">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--primary-deep)]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--lemon)]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--primary-soft)]" />
-            </div>
-            <span className="section-eyebrow">{t("consoleTitle")}</span>
-          </div>
-
-          <div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-            <div
-              className="rounded-[var(--radius-lg)] p-5 text-[13px] leading-relaxed text-white"
-              style={{ backgroundColor: "var(--ink)" }}
+            <p className="text-[14px] leading-[1.5] text-[var(--ink-3)]">
+              {t("startEmail")}{" "}
+              <EmailTrackedLink
+                href="mailto:ops@hotfix-doo.com"
+                source="hero"
+                className="font-medium text-[var(--signal-ink)] underline decoration-1 underline-offset-[4px] hover:text-[var(--signal-press)]"
+              >
+                ops@hotfix-doo.com
+              </EmailTrackedLink>
+            </p>
+            <Link
+              href={ROUTES.services}
+              className="link-arrow focus-ring text-[15px] font-semibold text-[var(--ink)] underline decoration-[var(--rule)] decoration-2 underline-offset-[5px] hover:decoration-[var(--signal)]"
             >
-              <div className="mb-4 flex items-center justify-between">
-                <span className="text-white/70">{t("deployLabel")}</span>
-                <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking-[0.1px] text-white/80">
-                  live
-                </span>
-              </div>
-              <pre className="overflow-hidden font-sans text-[12px] leading-6 text-white/85">
-{`const release = await ship({
-  web: "Next.js",
-  api: ".NET + Go",
-  mobile: "KMM + Swift",
-  checks: ["typed", "tested", "observed"]
-});`}
-              </pre>
-            </div>
-
-            <div className="space-y-4">
-              <div className="rounded-[var(--radius-md)] border border-[var(--hairline)] bg-[var(--canvas-soft)] p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[13px] font-medium text-[var(--ink)]">{t("readiness")}</span>
-                  <span className="tabular text-[13px] text-[var(--primary-deep)]">94%</span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-white">
-                  <div className="h-full max-w-full rounded-full bg-[var(--primary)]" style={{ width: "94%" }} />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {deliveryRows.map((row) => (
-                  <div key={row.label} className="min-w-0 rounded-[var(--radius-md)] border border-[var(--hairline)] bg-white px-2 py-3">
-                    <div className={`mb-3 h-1.5 w-7 rounded-full ${row.tone}`} />
-                    <p className="min-h-[29px] text-[10px] leading-[1.35] text-[var(--ink-mute)]">{row.label}</p>
-                    <p className="tabular mt-1 whitespace-nowrap text-[15px] leading-[1.1] tracking-[-0.2px] text-[var(--ink)]">{row.value}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="rounded-[var(--radius-md)] border border-[var(--hairline)] bg-white p-4">
-                <div className="grid grid-cols-[1.2fr_0.8fr_0.8fr] gap-3 text-[11px] text-[var(--ink-mute)]">
-                  <span>{t("area")}</span>
-                  <span>{t("status")}</span>
-                  <span className="text-right">{t("deadline")}</span>
-                </div>
-                {[
-                  ["Backend API", t("stable"), "2 d"],
-                  ["React UI", t("review"), "1 d"],
-                  ["Mobile build", t("beta"), "4 d"],
-                ].map(([name, status, eta]) => (
-                  <div key={name} className="grid grid-cols-[1.2fr_0.8fr_0.8fr] gap-3 border-t border-[var(--hairline)] py-3 text-[13px]">
-                    <span className="text-[var(--ink)]">{name}</span>
-                    <span className="text-[var(--primary-deep)]">{status}</span>
-                    <span className="tabular text-right text-[var(--ink-mute)]">{eta}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+              {t("ctaServices")}
+              <ArrowIcon className="ml-1.5" />
+            </Link>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

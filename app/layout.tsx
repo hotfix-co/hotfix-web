@@ -6,7 +6,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#f97316',
+  themeColor: '#ffffff',
 };
 
 export const metadata: Metadata = {

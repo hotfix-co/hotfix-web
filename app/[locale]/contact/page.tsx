@@ -140,7 +140,6 @@ export default async function ContactPage({
       <section className="gradient-mesh relative overflow-hidden py-24" aria-labelledby="contact-hero">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="pill-tag-soft mb-6">{t("heroEyebrow")}</span>
             <h1 id="contact-hero" className="mb-6 hero-title">
               {t("heroTitle")}
             </h1>
@@ -157,7 +156,6 @@ export default async function ContactPage({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             {/* Contact Information */}
             <div>
-              <span className="section-eyebrow mb-4 block">{t("sectionEyebrow")}</span>
               <h2 id="contact-section" className="mb-6 text-[32px] font-bold leading-[1.1] tracking-[-0.64px] text-[var(--ink)]">
                 {t("sectionTitle")}
               </h2>
@@ -167,13 +165,8 @@ export default async function ContactPage({
 
               <div className="space-y-6">
                 {/* Email */}
-                <div className="flex items-start">
-                  <div className="flex-shrink-0">
-                    <div className="tabular flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] bg-[var(--canvas-soft)] text-[15px] text-[var(--primary)]">
-                      @
-                    </div>
-                  </div>
-                  <div className="ml-4">
+                <div className="border-t border-[var(--rule-strong)] pt-4">
+                  <div>
                     <h3 className="mb-1 text-[18px] font-bold leading-[1.4] text-[var(--ink)]">
                       {t("emailTitle")}
                     </h3>
@@ -189,13 +182,8 @@ export default async function ContactPage({
                 </div>
 
                 {/* Hours */}
-                <div className="flex items-start">
-                  <div className="flex-shrink-0">
-                    <div className="tabular flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] bg-[var(--canvas-soft)] text-[13px] text-[var(--primary)]">
-                      9-5
-                    </div>
-                  </div>
-                  <div className="ml-4">
+                <div className="border-t border-[var(--rule-strong)] pt-4">
+                  <div>
                     <h3 className="mb-1 text-[18px] font-bold leading-[1.4] text-[var(--ink)]">
                       {t("hoursTitle")}
                     </h3>
@@ -205,13 +193,8 @@ export default async function ContactPage({
                 </div>
 
                 {/* Response Time */}
-                <div className="flex items-start">
-                  <div className="flex-shrink-0">
-                    <div className="tabular flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] bg-[var(--canvas-soft)] text-[13px] text-[var(--primary)]">
-                      24h
-                    </div>
-                  </div>
-                  <div className="ml-4">
+                <div className="border-t border-[var(--rule-strong)] pt-4">
+                  <div>
                     <h3 className="mb-1 text-[18px] font-bold leading-[1.4] text-[var(--ink)]">
                       {t("responseTitle")}
                     </h3>
