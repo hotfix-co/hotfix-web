@@ -40,11 +40,11 @@ export async function generateMetadata({
     title: {
       absolute: isEn
         ? "AI & software consulting services — HOTFIX d.o.o."
-        : "AI i software consulting usluge — HOTFIX d.o.o.",
+        : "AI consulting i usluge softverskog inženjeringa — HOTFIX d.o.o.",
     },
     description: isEn
       ? "AI consulting, Claude Code enablement, software architecture, custom development, and modernization — from a Croatian consulting firm."
-      : "AI consulting, Claude Code enablement, softverska arhitektura, custom development i modernizacija — iz hrvatske consulting tvrtke.",
+      : "Custom AI rješenja i integracije za tvrtke, Claude Code enablement, softverska arhitektura i modernizacija legacy sustava. Iz Zagreba, za timove u EU i SAD-u.",
     alternates: {
       canonical: canonicalUrl,
       languages: getLanguageAlternates(ROUTES.services),
@@ -56,7 +56,7 @@ export async function generateMetadata({
       locale: isEn ? "en_US" : "hr_HR",
       title: isEn
         ? "AI & software consulting services | HOTFIX d.o.o."
-        : "AI i software consulting usluge | HOTFIX d.o.o.",
+        : "AI consulting i usluge softverskog inženjeringa | HOTFIX d.o.o.",
       description: isEn
         ? "From AI adoption and Claude Code workflows to architecture, custom development, integrations, and software modernization."
         : "Od uvođenja AI-ja i Claude Code workflowa do arhitekture, custom developmenta, integracija i modernizacije softvera.",
@@ -73,7 +73,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: isEn
         ? "AI & software consulting services"
-        : "AI i software consulting usluge",
+        : "AI consulting i usluge softverskog inženjeringa",
       description: isEn
         ? "AI consulting, Claude Code, architecture, modernization, and custom development."
         : "AI consulting, Claude Code, arhitektura, modernizacija i custom development.",

@@ -75,9 +75,9 @@ const blogPostsHr: BlogPost[] = [
   },
   {
     slug: "modernizacija-softwarea-bez-zastoja",
-    title: "Modernizacija softwarea bez zaustavljanja razvoja",
+    title: "Modernizacija legacy sustava bez zaustavljanja razvoja",
     description:
-      "Kako modernizirati postojeći codebase kroz male, kontrolirane promjene umjesto velikog rewrita koji zaustavlja delivery.",
+      "Kako modernizirati legacy sustav kroz male, kontrolirane promjene umjesto velikog rewrita: što audit treba naći, dobri prvi koraci i crvene zastavice.",
     excerpt:
       "Najopasnija modernizacija je ona koja obećava čisti početak. Bolji rezultat obično dolazi iz jasnih granica, inkrementalnih promjena i paralelne isporuke.",
     publishedAt: "2026-05-14",

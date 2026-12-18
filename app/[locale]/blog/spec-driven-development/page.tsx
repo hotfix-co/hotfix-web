@@ -80,7 +80,7 @@ export default async function SpecDrivenDevelopmentArticle({ params }: { params:
           <>
             <section className="space-y-5">
               <p className="text-[20px] leading-[1.55] text-[var(--ink-secondary)]">
-                AI can speed up development, but it doesn&apos;t fix an unclear requirement. If you give the model an ambiguous problem, you&apos;ll get faster iterations toward something that might be &quot;almost right,&quot; but isn&apos;t what the user or team actually needs.
+                <Link href={ROUTES.aiConsulting} className="text-[var(--primary)]">AI can speed up development</Link>, but it doesn&apos;t fix an unclear requirement. If you give the model an ambiguous problem, you&apos;ll get faster iterations toward something that might be &quot;almost right,&quot; but isn&apos;t what the user or team actually needs.
               </p>
               <p>
                 Spec-driven development is a simple counterweight: before code, you write a specification clear enough that everyone knows what&apos;s being built, what&apos;s not being built, which edge cases exist, and how we&apos;ll know the work is done.
@@ -177,7 +177,7 @@ export default async function SpecDrivenDevelopmentArticle({ params }: { params:
           <>
             <section className="space-y-5">
               <p className="text-[20px] leading-[1.55] text-[var(--ink-secondary)]">
-                AI može ubrzati development, ali ne razjašnjava nejasan zahtjev. Ako
+                <Link href={ROUTES.aiConsulting} className="text-[var(--primary)]">AI može ubrzati development</Link>, ali ne razjašnjava nejasan zahtjev. Ako
                 modelu date nejasan problem, dobit ćete brže iteracije nečega
                 što je možda &quot;skoro dobro&quot;, ali nije ono što korisnik ili tim
                 stvarno treba.

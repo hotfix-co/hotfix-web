@@ -1,0 +1,25 @@
+# Change log
+
+One row per change. Read at the start of every session: report which checks are due.
+Numbers for the checks live in `seo/data/` (local only; the repository is public).
+
+| Date | URL | What changed | Backup | Check 1 (+1 week) | Check 2 (+3 weeks) | Result |
+|---|---|---|---|---|---|---|
+| 2026-12-18 | all pages | Site redesign ("decision document") went live, commit d9db7d8. Titles, descriptions, canonicals, hreflang, H1s and JSON-LD unchanged | git history | 2026-12-25 | 2027-01-08 | wait |
+| 2026-12-18 | all pages | gtag loads only on www.hotfix-doo.com / hotfix-doo.com, not in browsers that report `navigator.webdriver`, and not after `?analytics=off` (remembered in localStorage), so localhost and our own test runs stop counting in GA4 | git history | 2026-12-25: GA4 shows no `localhost` hostname | — | wait |
+| 2026-12-18 | /blog/modernizacija-softwarea-bez-zastoja | Title and H1 → "Modernizacija legacy sustava bez zaustavljanja razvoja"; new description; home page row anchor → "Modernizacija legacy sustava bez zastoja". Target query: "modernizacija legacy sustava" (baseline in `seo/data/`) | `seo/backups/2026-12-18-titles.md` | 2026-12-25 | 2027-01-08 | wait |
+| 2026-12-18 | /usluge | Title → "AI consulting i usluge softverskog inženjeringa — HOTFIX d.o.o."; description names "custom AI rješenja i integracije za tvrtke". Target queries: "usluge softverskog inženjeringa", "tko radi custom ai rješenja i integracije za tvrtke?" (baselines in `seo/data/`) | `seo/backups/2026-12-18-titles.md` | 2026-12-25 | 2027-01-08 | wait |
+| 2026-12-18 | 7 blog posts (HR + EN) | Contextual links to service pages in the upper 40% of each post; see `seo/internal-links-report.md` | `seo/backups/2026-12-18-titles.md` (moved link), git history | 2026-12-25 | 2027-01-08: GA4 clicks from posts to /usluge/* | wait |
+
+Rollback rule: if a page's clicks and position both fall for three weeks against the baseline in `seo/data/`, restore the backup and log it here.
+
+Note: the redesign and these edits went live on the same day, so a change in the site-wide numbers cannot be pinned on one of them. Judge each page by its own target queries.
+
+## Recurring checks
+
+| What | How often | Last done |
+|---|---|---|
+| Re-read Search Console queries per page (Chrome, property `sc-domain:hotfix-doo.com`) | Every 3–4 weeks | 2026-12-18 |
+| GA4 contact events by `source` | Every 3–4 weeks | 2026-12-18 |
+
+## Check results

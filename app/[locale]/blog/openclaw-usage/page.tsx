@@ -92,7 +92,8 @@ export default async function OpenClawUsageArticle({ params }: { params: Promise
                 A workflow that works because it&apos;s intentionally narrow
               </h2>
               <p>
-                The system has four parts: a dedicated Signal number, a sender allowlist, an OpenClaw agent with limited GitHub access, and a custom skill that knows how to write an issue. No broad permissions and no open &quot;do what you think is needed&quot; space.
+                The system has four parts: a dedicated Signal number, a sender allowlist, an OpenClaw agent with limited GitHub access, and a custom skill that knows how to write an issue. No broad permissions and no open &quot;do what you think is needed&quot; space. The same rule applies when we{" "}
+                <Link href={ROUTES.aiConsulting} className="text-[var(--primary)]">introduce AI agents into team workflows</Link>: a narrow task and explicit permissions first.
               </p>
               <div className="card-feature-light">
                 <h3 className="mb-3 text-[20px] font-bold text-[var(--ink)]">Typical message</h3>
@@ -169,7 +170,10 @@ export default async function OpenClawUsageArticle({ params }: { params: Promise
                 Sustav ima četiri dijela: dedicirani Signal broj, allowlistu
                 pošiljatelja, OpenClaw agent s ograničenim GitHub pristupom i custom
                 skill koji zna kako napisati issue. Nema širokih ovlasti i nema
-                otvorenog &quot;radi što misliš da treba&quot; prostora.
+                otvorenog &quot;radi što misliš da treba&quot; prostora. Isto pravilo vrijedi
+                i kada{" "}
+                <Link href={ROUTES.aiConsulting} className="text-[var(--primary)]">uvodimo AI agente u timske workflowe</Link>:
+                prvo uzak zadatak i jasne ovlasti.
               </p>
               <div className="card-feature-light">
                 <h3 className="mb-3 text-[20px] font-bold text-[var(--ink)]">Tipična poruka</h3>

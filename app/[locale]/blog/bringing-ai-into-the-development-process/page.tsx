@@ -115,7 +115,9 @@ export default async function AIAdoptionArticle({ params }: { params: Promise<{ 
                 <h3 className="mb-3 text-[20px] font-bold text-[var(--ink)]">A good pilot has</h3>
                 <ul className="list-inside list-disc space-y-2 text-[15px] text-[var(--ink-mute)]">
                   <li>one clearly defined task</li>
-                  <li>known data and limited access</li>
+                  <li>
+                    <Link href={ROUTES.quality} className="text-[var(--primary)]">known data and limited access</Link>
+                  </li>
                   <li>rules for review and human accountability</li>
                   <li>a success metric: less waiting, better tests, or less rework</li>
                 </ul>
@@ -231,7 +233,9 @@ export default async function AIAdoptionArticle({ params }: { params: Promise<{ 
                 <h3 className="mb-3 text-[20px] font-bold text-[var(--ink)]">Dobar pilot ima</h3>
                 <ul className="list-inside list-disc space-y-2 text-[15px] text-[var(--ink-mute)]">
                   <li>jedan jasno definiran zadatak</li>
-                  <li>poznate podatke i ograničen pristup</li>
+                  <li>
+                    <Link href={ROUTES.quality} className="text-[var(--primary)]">poznate podatke i ograničen pristup</Link>
+                  </li>
                   <li>pravila za review i jasnu odgovornost</li>
                   <li>mjeru uspjeha: manje čekanja, bolji testovi ili manje reworka</li>
                 </ul>

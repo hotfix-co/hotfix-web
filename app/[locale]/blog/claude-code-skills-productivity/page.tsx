@@ -111,7 +111,8 @@ Return prioritized findings with file:line references.`;
                 If every developer on the team repeats the same instructions to Claude Code every day, the problem isn&apos;t the tool — it&apos;s the process. &quot;Use our naming conventions,&quot; &quot;tests go like this,&quot; &quot;don&apos;t touch migrations without review&quot; — these are all team rules that shouldn&apos;t live only in someone&apos;s head or the history of one session.
               </p>
               <p>
-                Claude Code skills are a practical way to turn repetitive instructions into a versioned workflow. They don&apos;t solve everything, but they solve an annoying and important problem very well: giving the AI tool the same standard every time.
+                Claude Code skills are a practical way to{" "}
+                <Link href={ROUTES.productivity} className="text-[var(--primary)]">turn repetitive instructions into a versioned workflow</Link>. They don&apos;t solve everything, but they solve an annoying and important problem very well: giving the AI tool the same standard every time.
               </p>
             </section>
 
@@ -210,8 +211,9 @@ Return prioritized findings with file:line references.`;
                 glavi ili u historyju jedne sesije.
               </p>
               <p>
-                Claude Code skills su praktičan način da se ponavljive upute pretvore
-                u verzionirani workflow. Ne rješavaju sve, ali jako dobro rješavaju
+                Claude Code skills su praktičan način da se{" "}
+                <Link href={ROUTES.productivity} className="text-[var(--primary)]">ponavljive upute pretvore u verzionirani workflow</Link>.
+                Ne rješavaju sve, ali jako dobro rješavaju
                 dosadan i važan problem: kako AI alatu dati isti standard svaki put.
               </p>
             </section>

@@ -77,7 +77,8 @@ export default async function ClaudeCodeSubagentsArticle({ params }: { params: P
                 One of the more useful lessons from working with Claude Code is that the same AI agent that helped write a feature isn&apos;t always the best reviewer of that feature. It knows the tradeoffs you already accepted. It knows the shortcuts it suggested itself. And it often tends to validate the direction rather than questioning it critically enough.
               </p>
               <p>
-                That&apos;s why for more important changes, I use a separate, fresh subagent with a clear read-only task. Not because it&apos;s magically smarter, but because it enters the codebase without the emotional and conversational baggage of the implementation session.
+                That&apos;s why for more important changes, I use a separate, fresh subagent with a clear read-only task. Not because it&apos;s magically smarter, but because it enters the codebase without the emotional and conversational baggage of the implementation session. It&apos;s one of the{" "}
+                <Link href={ROUTES.productivity} className="text-[var(--primary)]">review standards we set up for AI-assisted teams</Link>.
               </p>
             </section>
 
@@ -184,7 +185,8 @@ Return findings as a prioritized list with file:line references.`}
                 Zato za važnije promjene koristim odvojeni, svježi subagent s
                 jasnim read-only zadatkom. Ne zato što je magično pametniji, nego
                 zato što ulazi u codebase bez balasta razgovora i odluka iz
-                implementacijske sesije.
+                implementacijske sesije. To je jedan od{" "}
+                <Link href={ROUTES.productivity} className="text-[var(--primary)]">review standarda koje postavljamo AI-assisted timovima</Link>.
               </p>
             </section>
 

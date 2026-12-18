@@ -83,7 +83,8 @@ export default async function AIContextManagementArticle({ params }: { params: P
                 A large context window sounds like a dream: you throw in documentation, the entire codebase, past decisions, logs, and conversation, and the model &quot;has everything.&quot; In practice, &quot;everything&quot; often means a lot of irrelevant, outdated, or contradictory context.
               </p>
               <p>
-                After enough AI coding sessions, it becomes clear that the problem isn&apos;t just context capacity. The problem is context quality, the timing of when you introduce it, and a clear decision about what the model actually needs to do.
+                After enough{" "}
+                <Link href={ROUTES.productivity} className="text-[var(--primary)]">AI coding sessions</Link>, it becomes clear that the problem isn&apos;t just context capacity. The problem is context quality, the timing of when you introduce it, and a clear decision about what the model actually needs to do.
               </p>
             </section>
 
@@ -170,7 +171,8 @@ export default async function AIContextManagementArticle({ params }: { params: P
                 kontradiktornog konteksta.
               </p>
               <p>
-                Nakon dovoljno AI coding sesija postaje jasno da problem nije samo
+                Nakon dovoljno{" "}
+                <Link href={ROUTES.productivity} className="text-[var(--primary)]">AI coding sesija</Link> postaje jasno da problem nije samo
                 kapacitet konteksta. Problem je kvaliteta konteksta, trenutak kada ga
                 uvodite i jasna odluka što model zapravo treba napraviti.
               </p>

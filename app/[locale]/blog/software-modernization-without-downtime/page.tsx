@@ -109,6 +109,9 @@ export default async function SoftwareModernizationArticle({ params }: { params:
                 which part of the system most blocks changes or creates
                 operational risk. Sometimes it&apos;s architecture, sometimes
                 tests, sometimes deployment, and sometimes just unclear ownership.
+                That map is the first step of every{" "}
+                <Link href={ROUTES.services} className="text-[var(--primary)]">software architecture and modernization engagement</Link>{" "}
+                we run.
               </p>
               <div className="card-feature-light">
                 <h3 className="mb-3 text-[20px] font-bold text-[var(--ink)]">A good audit looks for</h3>
@@ -165,11 +168,8 @@ export default async function SoftwareModernizationArticle({ params }: { params:
                 patch without understanding system boundaries.
               </p>
               <p>
-                In practice, AI helps most when combined with a good{" "}
-                <Link href={ROUTES.services} className="text-[var(--primary)]">
-                  software consulting
-                </Link>{" "}
-                process: first define the goal and risk, then use the tool for
+                In practice, AI helps most when combined with a good software
+                consulting process: first define the goal and risk, then use the tool for
                 faster analysis and controlled changes.
               </p>
             </section>
@@ -215,7 +215,10 @@ export default async function SoftwareModernizationArticle({ params }: { params:
                 Modernizacija ne počinje pitanjem &quot;u koji stack prelazimo?&quot;. Počinje
                 pitanjem koji dio sustava najviše koči promjene ili stvara operativni
                 rizik. Ponekad je to arhitektura, ponekad testovi, ponekad deployment,
-                a ponekad samo nejasan ownership.
+                a ponekad samo nejasan ownership. Ta karta rizika prvi je korak
+                svakog{" "}
+                <Link href={ROUTES.services} className="text-[var(--primary)]">projekta modernizacije i software arhitekture</Link>{" "}
+                koji vodimo.
               </p>
               <div className="card-feature-light">
                 <h3 className="mb-3 text-[20px] font-bold text-[var(--ink)]">Dobar audit traži</h3>
@@ -272,7 +275,7 @@ export default async function SoftwareModernizationArticle({ params }: { params:
                 razumijevanja granica sustava.
               </p>
               <p>
-                AI najviše pomaže kada je spojen s dobrim <Link href={ROUTES.services} className="text-[var(--primary)]">software consulting</Link> procesom:
+                AI najviše pomaže kada je spojen s dobrim software consulting procesom:
                 prvo se definira cilj i rizik, zatim se alat koristi za bržu analizu
                 i kontrolirane promjene.
               </p>
