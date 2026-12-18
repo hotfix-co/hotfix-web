@@ -90,7 +90,7 @@ export default function Hero() {
                   live
                 </span>
               </div>
-              <pre className="overflow-hidden font-mono text-[12px] leading-6 text-white/85">
+              <pre className="overflow-hidden font-sans text-[12px] leading-6 text-white/85">
 {`const release = await ship({
   web: "Next.js",
   api: ".NET + Go",

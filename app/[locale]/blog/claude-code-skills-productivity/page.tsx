@@ -123,7 +123,7 @@ Return prioritized findings with file:line references.`;
                 A bad skill is a document where you&apos;ve stuffed everything you know about the project. A good skill is narrowly defined: when it&apos;s used, what input it expects, what steps the agent is allowed to take, what it must check, and what output it should return.
               </p>
               <div className="card-dashboard-mockup card-dashboard-mockup-dark overflow-x-auto p-6">
-                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-white/85">
+                <pre className="whitespace-pre-wrap font-sans text-[13px] leading-6 text-white/85">
                   {skillCode}
                 </pre>
               </div>
@@ -227,7 +227,7 @@ Return prioritized findings with file:line references.`;
                 output treba vratiti.
               </p>
               <div className="card-dashboard-mockup card-dashboard-mockup-dark overflow-x-auto p-6">
-                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-white/85">
+                <pre className="whitespace-pre-wrap font-sans text-[13px] leading-6 text-white/85">
                   {skillCode}
                 </pre>
               </div>
