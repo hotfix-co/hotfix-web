@@ -14,12 +14,11 @@ import {
 } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Use the current build time as the route-level lastmod. Every deploy
-  // refreshes the sitemap timestamp, prompting Google to re-evaluate the
-  // route pages. Justified by the ongoing SEO and copy iteration (Phase 1
-  // Balkan-first positioning) — these pages genuinely have updated
-  // metadata each build.
-  const contentUpdatedAt = new Date();
+  // Date the route pages' content last changed (the 2026-12-18 redesign).
+  // Bump it when their copy or metadata changes; do not use the build time,
+  // because a lastmod that moves on every deploy teaches Google to ignore it.
+  // Blog posts take their date from `updatedAt` in lib/blogData.ts.
+  const contentUpdatedAt = new Date("2026-12-18");
 
   // Priorities tuned to push crawl budget toward pages that GSC flagged
   // as "Discovered - currently not indexed" with Last crawled = N/A
