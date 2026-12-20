@@ -11,7 +11,7 @@ Numbers for the checks live in `seo/data/` (local only; the repository is public
 | 2026-12-18 | /usluge | Title → "AI consulting i usluge softverskog inženjeringa — HOTFIX d.o.o."; description names "custom AI rješenja i integracije za tvrtke". Target queries: "usluge softverskog inženjeringa", "tko radi custom ai rješenja i integracije za tvrtke?" (baselines in `seo/data/`) | `seo/backups/2026-12-18-titles.md` | 2026-12-25 | 2027-01-08 | wait |
 | 2026-12-18 | 7 blog posts (HR + EN) | Contextual links to service pages in the upper 40% of each post; see `seo/internal-links-report.md` | `seo/backups/2026-12-18-titles.md` (moved link), git history | 2026-12-25 | 2027-01-08: GA4 clicks from posts to /usluge/* | wait |
 
-Indexing requests in Search Console: /usluge submitted on 2026-12-19. Still pending, because the daily quota ran out again after that one, in this order: /blog/modernizacija-softwarea-bez-zastoja, /en/about, /en/contact, /en/blog/openclaw-usage, /en/blog/ai-context-management-lessons, /en/blog/notebooklm-workflow-learning-faster. All of them are in the sitemap, so Google reaches them without the request; it only speeds that up.
+Indexing requests in Search Console: /usluge submitted on 2026-12-19; /blog/modernizacija-softwarea-bez-zastoja, /en/about, /en/contact, /en/blog/openclaw-usage, /en/blog/ai-context-management-lessons and /en/blog/notebooklm-workflow-learning-faster submitted on 2026-12-20. None pending.
 
 Rollback rule: if a page's clicks and position both fall for three weeks against the baseline in `seo/data/`, restore the backup and log it here.
 
