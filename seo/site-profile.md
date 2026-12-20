@@ -50,7 +50,7 @@ Edit the Next.js source, verify locally (build and Playwright), push to `main`; 
 ## Data available
 
 - Search Console: property `sc-domain:hotfix-doo.com`, read in the owner's Chrome (no API key; Windsor.ai only holds the MyFitnessGoals property).
-- Bing Webmaster Tools: unknown.
+- Bing Webmaster Tools: property `hotfix-doo.com` in the owner's Microsoft account (checked 2026-12-20; sitemap resubmitted that day, 34 URLs). IndexNow key file: `public/42e7e5d30ec548f1ba90d77ea58d95e7.txt`; the key is also in the local `.env` as `INDEXNOW_KEY` (not secret, but not committed). Submit new or changed URLs with `node ~/.claude/skills/product-seo/scripts/indexnow.mjs <url> ...` from the project root.
 - Signups by landing page: GA4 property 228220441 "HOTFIX Web" through Windsor.ai (`googleanalytics4`). Events: `contact_cta_click`, `email_click`, `contact_form_submit_success`, with a `source` parameter.
 - Keyword tool and spending cap: none.
 
