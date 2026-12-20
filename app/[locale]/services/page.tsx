@@ -17,6 +17,7 @@ import {
 } from "@/lib/seo";
 
 const I18N_ROUTES = {
+  aiSolutions: "/services/ai-solutions" as const,
   aiConsulting: "/services/ai-consulting" as const,
   quality: "/services/gdpr-compliance" as const,
   productivity: "/services/ai-assisted-development" as const,
@@ -174,6 +175,11 @@ export default async function ServicesPage({
   const itemListSchema = generateItemListSchema(
     [
       {
+        name: t("specSolutions"),
+        url: getLocalizedPath(ROUTES.aiSolutions, loc),
+        description: t("specSolutionsDesc"),
+      },
+      {
         name: t("specAI"),
         url: getLocalizedPath(ROUTES.aiConsulting, loc),
         description: t("specAIDesc"),
@@ -230,7 +236,12 @@ export default async function ServicesPage({
             <p className="section-lede">{t("specializedDesc")}</p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Link href={I18N_ROUTES.aiSolutions} className="card-feature-light group">
+              <h3 className="mb-2 text-[20px] font-light leading-[1.3] tracking-[-0.2px] text-[var(--ink)]">{t("specSolutions")}</h3>
+              <p className="text-[14px] leading-[1.45] text-[var(--ink-mute)]">{t("specSolutionsDesc")}</p>
+            </Link>
+
             <Link href={I18N_ROUTES.aiConsulting} className="card-feature-light group">
               <h3 className="mb-2 text-[20px] font-light leading-[1.3] tracking-[-0.2px] text-[var(--ink)]">{t("specAI")}</h3>
               <p className="text-[14px] leading-[1.45] text-[var(--ink-mute)]">{t("specAIDesc")}</p>

@@ -29,7 +29,8 @@
     "terms": "Uvjeti korištenja",
     "availability": "Otvoreni smo za nove projekte",
     "founded": "Osn. 2022.",
-    "location": "Zagreb, Hrvatska"
+    "location": "Zagreb, Hrvatska",
+    "servicesSolutions": "AI rješenja i integracije"
   },
   "hero": {
     "subtitle": "AI i software consulting iz Hrvatske, za product timove iz EU i SAD-a koji žele brže tehničke odluke i pouzdaniju isporuku.",
@@ -180,7 +181,7 @@
     "mapTitle": "mapa usluga",
     "mapCount": "4 područja",
     "specializedTitle": "Specijalizirane consulting usluge",
-    "specializedDesc": "Tri specijalizirane usluge kada vam treba brza procjena, strukturiran plan ili hands-on podrška.",
+    "specializedDesc": "Četiri specijalizirane usluge kada vam treba brza procjena, strukturiran plan ili hands-on podrška.",
     "specAI": "AI consulting",
     "specAIDesc": "Uvođenje AI-ja, Claude Code, multi-agent workflowi, guardraili i produkcijska integracija.",
     "specQuality": "Privatnost i kvaliteta",
@@ -235,7 +236,9 @@
     "phase4Desc": "Pripremamo dokumentaciju, runbooke, odluke i preporuke za nastavak razvoja, bilo da ga preuzima interni tim ili nastavljamo raditi zajedno.",
     "darkCtaTitle": "Imate proces, codebase ili AI ideju koju treba razraditi?",
     "darkCtaDesc": "Pošaljite nam kratak opis. U prvom razgovoru možemo razložiti problem, rizike i najkorisniji sljedeći korak.",
-    "darkCtaButton": "Dogovorite razgovor"
+    "darkCtaButton": "Dogovorite razgovor",
+    "specSolutions": "AI rješenja za tvrtke",
+    "specSolutionsDesc": "AI koraci spojeni na dokumente, ERP, CRM i interne alate, od pilota do produkcije."
   },
   "contact": {
     "title": "Kontakt - razgovarajmo o vašem software projektu",

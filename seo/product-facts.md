@@ -14,6 +14,7 @@ Longer positioning notes: `.agents/product-marketing.md` (2026-05-21; items mark
 | Engineering productivity | Repository templates, automations, AI-assisted development standards, Claude Code skills | 2026-12-18 | /usluge/engineering-produktivnost |
 | Privacy and quality | Privacy by design, threat models, audit trails, release checklists; GDPR-aware, not legal advice | 2026-12-18 | /usluge/privatnost-i-kvaliteta |
 | Custom software | Custom development and integrations (web, mobile, backend) | 2026-12-18 | messages `services.description` |
+| Custom AI solutions | LLM integration into internal tools and business processes, with evaluations, testing and monitoring; RAG and MCP in the stack; human confirmation where a mistake is costly. The page /usluge/ai-rjesenja-za-tvrtke describes the typical starting points (answers from documents, data extraction into ERP/CRM, sorting requests, an AI feature in an existing app) as kinds of work, not as past client projects | 2026-12-20 | /usluge `service1f3`, `service1f4`, stack list; /usluge/ai-savjetovanje |
 
 ## Engagement formats
 

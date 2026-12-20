@@ -23,7 +23,8 @@ Sorted by judgment on 2026-12-18 (no conversions recorded yet, so not by signups
 | Topic | Main queries | Main page |
 |---|---|---|
 | Legacy and software modernization | modernizacija legacy sustava, modernizacija erp sustava, refactoring legacy aplikacije, it architecture modernization | /blog/modernizacija-softwarea-bez-zastoja (no service page of its own yet; the service sits in /usluge) |
-| Custom AI solutions, integrations, software engineering services | tko radi custom ai rješenja i integracije za tvrtke?, usluge softverskog inženjeringa, software engineering consultancy | /usluge |
+| Custom AI solutions and integrations | AI rješenja za tvrtke, tko radi custom ai rješenja i integracije za tvrtke?, ai automatizacija poslovanja, ai integracija, ai savjetovanje | /usluge/ai-rjesenja-za-tvrtke (new 2026-12-20) |
+| Software engineering services | usluge softverskog inženjeringa, software engineering consultancy | /usluge |
 | Nearshore AI consulting (EN) | nearshore ai consulting | /en |
 | Claude Code enablement for teams | sta je claude code, claude proces (thin data) | /blog/claude-code-skills-produktivnost, /usluge/ai-savjetovanje |
 

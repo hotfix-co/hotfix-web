@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ROUTES.about, changeFrequency: "monthly", priority: 0.9 },
     { path: ROUTES.services, changeFrequency: "monthly", priority: 0.9 },
     { path: ROUTES.aiConsulting, changeFrequency: "monthly", priority: 0.9 },
+    { path: ROUTES.aiSolutions, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-20") },
     { path: ROUTES.productivity, changeFrequency: "monthly", priority: 0.9 },
     { path: ROUTES.quality, changeFrequency: "monthly", priority: 0.9 },
     { path: ROUTES.contact, changeFrequency: "monthly", priority: 0.85 },

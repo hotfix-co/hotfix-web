@@ -20,6 +20,7 @@ export default function Footer() {
   ];
 
   const serviceLinks = [
+    { href: ROUTES.aiSolutions, label: t("servicesSolutions") },
     { href: ROUTES.aiConsulting, label: t("servicesAi") },
     { href: ROUTES.services, label: t("servicesArchitecture") },
     { href: ROUTES.productivity, label: t("servicesProductivity") },

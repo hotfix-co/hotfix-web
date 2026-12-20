@@ -29,7 +29,8 @@
     "terms": "Terms of Service",
     "availability": "Currently accepting new projects",
     "founded": "Est. 2022",
-    "location": "Zagreb, Croatia"
+    "location": "Zagreb, Croatia",
+    "servicesSolutions": "Custom AI solutions"
   },
   "hero": {
     "subtitle": "Nearshore AI and software consulting from Croatia — for EU and US product teams that want faster technical decisions and reliable delivery.",
@@ -180,7 +181,7 @@
     "mapTitle": "service map",
     "mapCount": "4 areas",
     "specializedTitle": "Specialized consulting services",
-    "specializedDesc": "Three specialized entry points when you need a quick assessment, a structured plan, or hands-on support.",
+    "specializedDesc": "Four specialized entry points when you need a quick assessment, a structured plan, or hands-on support.",
     "specAI": "AI consulting",
     "specAIDesc": "AI adoption, Claude Code, multi-agent workflows, guardrails, and production integration.",
     "specQuality": "Privacy & quality",
@@ -235,7 +236,9 @@
     "phase4Desc": "We prepare documentation, runbooks, decisions, and recommendations for continuing development — whether the internal team takes over or we keep working together.",
     "darkCtaTitle": "Have a process, codebase, or AI idea that needs grounding?",
     "darkCtaDesc": "Send us a brief context. In the first conversation, we can map the problem, risks, and the most useful next step.",
-    "darkCtaButton": "Book a call"
+    "darkCtaButton": "Book a call",
+    "specSolutions": "Custom AI solutions",
+    "specSolutionsDesc": "AI steps connected to documents, ERP, CRM, and internal tools, from pilot to production."
   },
   "contact": {
     "title": "Contact - let's talk about your software project",

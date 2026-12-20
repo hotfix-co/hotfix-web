@@ -10,6 +10,7 @@ export const ROUTES = {
   about: "/about",
   services: "/services",
   aiConsulting: "/services/ai-consulting",
+  aiSolutions: "/services/ai-solutions",
   productivity: "/services/ai-assisted-development",
   quality: "/services/gdpr-compliance",
   blog: "/blog",
@@ -103,6 +104,10 @@ export const LOCALIZED_PATHNAMES = {
   [ROUTES.aiConsulting]: {
     hr: "/usluge/ai-savjetovanje",
     en: "/services/ai-consulting",
+  },
+  [ROUTES.aiSolutions]: {
+    hr: "/usluge/ai-rjesenja-za-tvrtke",
+    en: "/services/ai-solutions",
   },
   [ROUTES.productivity]: {
     hr: "/usluge/engineering-produktivnost",

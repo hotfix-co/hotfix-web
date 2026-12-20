@@ -87,6 +87,7 @@ const copy = {
       "Predajemo dokumentaciju, workflowe i preporuke za širenje.",
     ],
     related: "Povezano:",
+    relatedSolutions: "AI rješenja i integracije za tvrtke",
     relatedProductivity: "engineering produktivnost",
     relatedQuality: "privatnost i kvaliteta",
     cta: "Dogovorite razgovor o AI consultingu",
@@ -159,6 +160,7 @@ const copy = {
       "We hand over documentation, workflows, and recommendations for scaling.",
     ],
     related: "Related:",
+    relatedSolutions: "custom AI solutions and integrations",
     relatedProductivity: "engineering productivity",
     relatedQuality: "privacy and quality",
     cta: "Book an AI consulting call",
@@ -306,6 +308,10 @@ export default async function AIConsultingPage({
           <div className="mt-8 text-sm text-[var(--ink-mute)]">
             <p>
               {text.related}{" "}
+              <Link href={ROUTES.aiSolutions} className="text-[var(--primary)]">
+                {text.relatedSolutions}
+              </Link>
+              ,{" "}
               <Link href={ROUTES.productivity} className="text-[var(--primary)]">
                 {text.relatedProductivity}
               </Link>{" "}
